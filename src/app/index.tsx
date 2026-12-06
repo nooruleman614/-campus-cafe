@@ -15,7 +15,7 @@ export default function Index() {
     setCount(count + 1);
     setTotal(total + price);
   }
- function clearOrder() {
+ function handleClear() {
     setCount(0);
     setTotal(0);
   }
@@ -34,14 +34,13 @@ export default function Index() {
               name={item.name}
               price={item.price}
               details={item.details}
-              onPress={() => addItem(item.price)}
-            />
-          )}
+              onPress={() => addItem(item.price)/>
+                )}
         />
       )}
       <Text style={styles.order}>Items: {count}</Text>
       <Text style={styles.order}>Total: Rs. {total}</Text>
-     <TouchableOpacity style={styles.button} onPress={clearOrder}>
+     <TouchableOpacity style={styles.button} onPress={handleClear}>
         <Text style={styles.buttonText}>Clear Order</Text>
       </TouchableOpacity>
     </View>
